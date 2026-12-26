@@ -8,6 +8,8 @@
 
 项目采用 MIT 许可证。普通用户无需安装 Python、Godot 或 Blender。
 
+**欢迎一起升级芽团！** 想看它学会新动作、支持更多播放器，或发现了小问题？欢迎在 [Issues](https://github.com/lancseszkele-png/SprigBun/issues) 留言，也可以[提交改进](https://github.com/lancseszkele-png/SprigBun/blob/main/CONTRIBUTING.md)。
+
 ## 安装与首次使用
 
 - 便携版请完整解压 SprigBun-2.0-win64.zip，双击 **SprigBun.exe**。请把 Grove.exe 和 Grove.pck 保留在旁边。它们负责 3D 显示。

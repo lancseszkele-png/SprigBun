@@ -12,6 +12,10 @@ Meet SprigBun, a small 3D forest rabbit for Windows 11. Start a focus session an
 
 The companion works offline without an account. Streaming AI chat is optional. Choose a local model or configure a cloud provider in Settings.
 
+**欢迎一起升级芽团！** 想看它学会新动作、支持更多播放器，或发现了小问题？欢迎在 [Issues](https://github.com/lancseszkele-png/SprigBun/issues) 留言，也可以[提交改进](CONTRIBUTING.md)。
+
+**Help SprigBun grow!** [Suggest a feature or share a test result](https://github.com/lancseszkele-png/SprigBun/issues), or [open a pull request](CONTRIBUTING.md) with a new animation, a fix or a translation.
+
 [中文使用说明](README.zh-CN.md) · [Test evidence and known gaps](docs/TESTS.md) · [Security](SECURITY.md)
 
 ![Recorded Godot motion](docs/Demo.gif)
