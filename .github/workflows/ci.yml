@@ -1,0 +1,59 @@
+name: Windows preview
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the desktop host and the local reminder engine
+        run: |
+          & .\build.ps1 -Tests -OutDir "$env:RUNNER_TEMP\tests"
+      - name: Fetch and verify Godot 4.5.1 for Windows x64
+        run: |
+          $ErrorActionPreference='Stop'
+          $base='https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable/Godot_v4.5.1-stable'
+          $bin=Join-Path $env:RUNNER_TEMP 'godot'
+          $zip=Join-Path $env:RUNNER_TEMP 'editor.zip'
+          $tpz=Join-Path $env:RUNNER_TEMP 'templates.tpz'
+          curl.exe -fsSL --retry 3 "$($base)_win64.exe.zip" -o $zip
+          if ($LASTEXITCODE -or (Get-FileHash $zip).Hash -ne 'DEFCCC78669E644861B4247626B01AE362CD9F23975EDF19C8BFD2EB1F6A1783') { throw 'Editor integrity check failed' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $bin
+          New-Item -ItemType File -Path (Join-Path $bin '_sc_') | Out-Null
+          curl.exe -fsSL --retry 3 "$($base)_export_templates.tpz" -o $tpz
+          if ($LASTEXITCODE) { throw 'Template download failed' }
+          $runtime=Join-Path $bin 'windows_release_x86_64.exe'
+          $archive=[IO.Compression.ZipFile]::OpenRead($tpz)
+          try {
+            $entry=$archive.GetEntry('templates/windows_release_x86_64.exe')
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry,$runtime)
+          } finally { $archive.Dispose() }
+          if ((Get-FileHash $runtime).Hash -ne '78CCC576E8F8BFFD7EF6AD6F36EBD72A41E609A1052225A55B3407C96EA84065') { throw 'Template integrity check failed' }
+      - name: Export the desktop application
+        run: |
+          $bin=Join-Path $env:RUNNER_TEMP 'godot'
+          & .\build.ps1 -Godot "$bin\Godot_v4.5.1-stable_win64_console.exe" -Template "$bin\windows_release_x86_64.exe" -OutDir "$env:RUNNER_TEMP\portable"
+          Copy-Item -LiteralPath .\GODOT-LICENSE.txt -Destination "$env:RUNNER_TEMP\portable"
+      - name: Build and verify the portable ZIP and installer
+        run: |
+          & .\package.ps1 -BinDir "$env:RUNNER_TEMP\portable" -Destination .\release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SprigBun-2.0-Windows-x64
+          path: |
+            release/SprigBun-2.0-win64.zip
+            release/SprigBun-2.0-Setup.exe
+            release/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+

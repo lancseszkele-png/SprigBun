@@ -1,0 +1,24 @@
+config_version=5
+[application]
+config/name="SprigBun 2"
+run/main_scene="res://Nest.tscn"
+config/features=PackedStringArray("4.5","GL Compatibility")
+config/disable_stdout=false
+[display]
+window/size/viewport_width=240
+window/size/viewport_height=320
+window/size/borderless=true
+window/size/always_on_top=true
+window/size/transparent=true
+window/size/resizable=false
+window/dpi/allow_hidpi=true
+window/per_pixel_transparency/allowed=true
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0,0,0,0)
+viewport/transparent_background=true
+anti_aliasing/quality/msaa_3d=2
+[text_editor]
+behavior/files/auto_reload_scripts_on_external_change=true
+[debug]
+file_logging/enable_file_logging=false
