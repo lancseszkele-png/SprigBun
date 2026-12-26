@@ -1,6 +1,12 @@
 # 芽团 SprigBun 2.0 预览版
 
-一只头顶嫩芽、戴着小铃铛的森林兔子。Windows 11 x64，MIT。普通用户无需安装 Python、Godot 或 Blender。
+芽团是一只住在 Windows 11 桌面上的 3D 森林兔。开始专注时，它会坐下翻书。音乐响起时，它会戴上耳机。你也可以告诉它「每隔一小时提醒我喝水」，核对时间后让它来提醒你。
+
+**默认离线，无需账号。** 提醒、便签、待办和专注计时保存在本机。想多聊几句，可以另装本地模型，或在设置中选择云端服务。
+
+[下载 Windows 11 x64 预览版](https://github.com/lancseszkele-png/SprigBun/releases/tag/v2.0.0-preview.1) · [观看 11 秒动作演示](https://github.com/lancseszkele-png/SprigBun/releases/download/v2.0.0-preview.1/SprigBun-Demo.mp4) · [查看 30 种动作](docs/Motions.png)
+
+项目采用 MIT 许可证。普通用户无需安装 Python、Godot 或 Blender。
 
 ## 安装与首次使用
 

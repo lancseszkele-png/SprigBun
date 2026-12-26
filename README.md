@@ -2,9 +2,32 @@
 
 ![SprigBun cover](docs/Cover.png)
 
-A Windows 11 x64 desktop companion with an original rigged rabbit, local reminders, player controls, focus sessions and optional streaming chat. [中文使用说明](README.zh-CN.md) · [Test evidence and known gaps](docs/TESTS.md) · [Security](SECURITY.md)
+**[下载 Windows 预览版 · Download for Windows](https://github.com/lancseszkele-png/SprigBun/releases/tag/v2.0.0-preview.1)**　·　[演示视频 · Watch the demo](https://github.com/lancseszkele-png/SprigBun/releases/download/v2.0.0-preview.1/SprigBun-Demo.mp4)
+
+芽团是一只住在 Windows 11 桌面上的 3D 森林兔。开始专注时，它会坐下翻书。音乐响起时，它会戴上耳机。你也可以告诉它「每隔一小时提醒我喝水」，核对时间后让它来提醒你。
+
+**默认离线，无需账号。** 提醒、便签、待办和专注计时保存在本机。想多聊几句，可以另装本地模型，或在设置中选择云端服务。
+
+Meet SprigBun, a small 3D forest rabbit for Windows 11. Start a focus session and it opens a book. Play music through a compatible player and it puts on headphones. Right-click to set a reminder, save an idea or check off a task.
+
+The companion works offline without an account. Streaming AI chat is optional. Choose a local model or configure a cloud provider in Settings.
+
+[中文使用说明](README.zh-CN.md) · [Test evidence and known gaps](docs/TESTS.md) · [Security](SECURITY.md)
 
 ![Recorded Godot motion](docs/Demo.gif)
+
+## 先试试 · Try it out
+
+| 你想做什么 | 从哪里开始 |
+| --- | --- |
+| 陪我学习 | 右键打开「学习」，开始 25 分钟专注。计时结束后点「完成」，芽团会庆祝并记下时长。 |
+| 帮我记件事 | 在「提醒」输入「明天早上七点叫我起床」，确认日期和时间。也可以使用日期选择器。 |
+| 听点音乐 | 打开「音乐」，选择本地音频，或控制已在 Windows 中开始播放的兼容播放器。 |
+| 看看兔子的动作 | 打开「背包」预览动作，在「装扮」里调整大小、围巾和叶片颜色。 |
+
+[动作总览 · Motions](docs/Motions.png) · [提醒 · Reminders](docs/Reminders.png) · [音乐 · Music](docs/Music.png) · [学习 · Study](docs/Study.png) · [设置 · Settings](docs/Settings.png)
+
+Windows 11 x64 · MIT · Preview. The installer is unsigned. Alerts require the app to be running and the computer awake.
 
 ## Run
 
